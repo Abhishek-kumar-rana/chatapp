@@ -1,26 +1,140 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
+/* ==========================================================
+   TAILWIND THEME VARIABLE MAPPING
+   ========================================================== */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+
+  /* WhatsApp-specific */
+  --color-chat-hover: var(--chat-hover);
+  --color-gray-primary: var(--gray-primary);
+  --color-gray-secondary: var(--gray-secondary);
+  --color-gray-tertiary: var(--gray-tertiary);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ==========================================================
+   WHATSAPP LIGHT THEME
+   ========================================================== */
+:root {
+  --radius: 0.625rem;
+
+  --background: #eae6df;
+  --foreground: #111b21;
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: #111b21;
+
+  --card: #efeae2;
+  --card-foreground: #111b21;
+
+  --primary: #008069;
+  --primary-foreground: #ffffff;
+
+  --secondary: #f0f2f5;
+  --secondary-foreground: #111b21;
+
+  --muted: #ffffff;
+  --muted-foreground: #667781;
+
+  --accent: #e2e1dd;
+  --accent-foreground: #111b21;
+
+  --destructive: #e53935;
+
+  --border: #d1d7db;
+  --input: #d1d7db;
+  --ring: #008069;
+
+  --sidebar-primary: #008069;
+  --sidebar-primary-foreground: #ffffff;
+
+  /* WhatsApp Chat List Colors */
+  --chat-hover: #f5f5f5;
+  --gray-primary: #e2e2e2;
+  --gray-secondary: #787878;
+  --gray-tertiary: #d6d6d6;
+}
+
+/* ==========================================================
+   WHATSAPP DARK THEME
+   ========================================================== */
+.dark {
+  --background: #111b21;
+  --foreground: #e9edef;
+
+  --sidebar: #202c33;
+  --sidebar-foreground: #e9edef;
+
+  --card: #0b141a;
+  --card-foreground: #e9edef;
+
+  --primary: #00a884;
+  --primary-foreground: #0b141a;
+
+  --secondary: #202c33;
+  --secondary-foreground: #e9edef;
+
+  --muted: #202c33;
+  --muted-foreground: #8696a0;
+
+  --accent: #2f3b43;
+  --accent-foreground: #e9edef;
+
+  --destructive: #ff4d4d;
+
+  --border: #2f3b43;
+  --input: #2f3b43;
+  --ring: #00a884;
+
+  --sidebar-primary: #00a884;
+  --sidebar-primary-foreground: #0b141a;
+
+  /* WhatsApp Dark Chat Colors */
+  --chat-hover: #2a3942;
+  --gray-primary: #3a4b54;
+  --gray-secondary: #8899a6;
+  --gray-tertiary: #2f3b43;
+}
+
+/* ==========================================================
+   BASE DEFAULTS
+   ========================================================== */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    @apply bg-background text-foreground;
+  }
 }
